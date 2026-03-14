@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UAE Tourist Blog</title>
+<style>
+
+/* BODY */
+body{
+font-family:Segoe UI;
+margin:0;
+background:#eef2f3;
+transition:0.5s;
+}
+
+/* NAVBAR */
+nav{
+background:linear-gradient(45deg,#000000,#005f73);
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+animation:slideDown 1s;
+}
+@keyframes slideDown{
+from{
+transform:translateY(-100%);    
+}
+to{
+transform:translateY(0);
+}
+}
+nav input{
+padding:6px;
+border-radius:6px;
+border:none;
+}
+nav button{
+padding:6px 10px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+padding:20px;
+}
+
+/* CARD */
+.card{
+width:300px;
+margin:15px;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+background:white;
+animation:fadeIn 1s;
+transition:0.4s;
+}
+.card:hover{
+transform:scale(1.05);
+}
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* IMAGE */
+.card img{
+width:100%;
+height:200px;
+transition:0.5s;
+}
+.card img:hover{
+transform:scale(1.1);
+}
+
+/* CONTENT */
+.content{
+padding:15px;
+}
+
+/* BUTTON */
+button{
+background:#000000;
+color:white;
+border:none;
+padding:7px;
+border-radius:6px;
+cursor:pointer;
+}
+button:hover{
+background:#005f73;
+}
+
+/* LIKE */
+.like{
+cursor:pointer;
+font-size:18px;
+}
+</style>
+</head>
+<body>
+<nav>
+<h2>🇦🇪 UAE Tourist Blog</h2>
+<input type="text" id="search" placeholder="Search place">
+</nav>
+<div class="container" id="blog">
+
+<!-- Burj Khalifa -->
+<div class="card">
+<img src="burj.jpeg.webp">
+<div class="content">
+<h3>Burj Khalifa</h3>
+<p>
+The Burj Khalifa is the tallest building on Earth at 828 meters.
+<span style="display:none;">
+It offers breathtaking observation decks on the 124th, 125th, and 148th floors. Visitors can see the entire Dubai skyline, desert, and ocean. It also features luxury restaurants, offices, and the Armani Hotel.
+</span>
+</p>
+<button onclick="readMore(this)">Read More</button>
+<p>
+<span class="like" onclick="like(this)">❤️</span>
+<span>0</span>
+</p>
+</div>
+</div>
+
+<!-- Sheikh Zayed Mosque -->    
+<div class="card">
+<img src="mosque.jpeg">
+<div class="content">
+<h3>Sheikh Zayed Grand Mosque</h3>
+<p>
+One of the largest mosques in the world located in Abu Dhabi.
+<span style="display:none;">
+It can hold over 40,000 worshippers and features 82 domes, white marble, gold chandeliers, and the world's largest handmade carpet.
+</span>
+</p>
+<button onclick="readMore(this)">Read More</button>
+<p>
+<span onclick="like(this)" class="like">❤️</span>
+<span>0</span>
+</p>
+</div>
+</div>
+
+<!-- Palm Jumeirah -->
+<div class="card">
+<img src="palmjum.jpeg.jpg">
+<div class="content">
+<h3>Palm Jumeirah</h3>
+<p>
+An artificial island shaped like a palm tree.
+<span style="display:none;">
+It has luxury hotels like Atlantis, beaches, restaurants, and waterparks. It is one of Dubai’s biggest engineering achievements.
+</span>
+</p>
+<button onclick="readMore(this)">Read More</button>
+<p>
+<span onclick="like(this)" class="like">❤️</span>
+<span>0</span>
+</p>
+</div>
+</div>
+
+<!-- Dubai Marina -->
+<div class="card">
+<img src="marina.jpeg.jpg">
+<div class="content">
+<h3>Dubai Marina</h3>
+<p>
+A beautiful waterfront city inside Dubai.
+<span style="display:none;">
+It features skyscrapers, yacht cruises, cafes, and nightlife. Marina Walk is perfect for evening walks.
+</span>
+</p>
+<button onclick="readMore(this)">Read More</button>
+<p>
+<span onclick="like(this)" class="like">❤️</span>
+<span>0</span>
+</p>
+</div>
+</div>
+
+<!-- Desert Safari -->
+<div class="card">
+<img src="bellydance.jpeg.jpg">
+<div class="content">
+<h3>Desert Safari</h3>
+<p>
+A thrilling desert adventure in Dubai.
+<span style="display:none;">
+Includes dune bashing, camel riding, sandboarding, BBQ dinner, and cultural shows.
+</span>
+</p>
+<button onclick="readMore(this)">Read More</button>
+<p>
+<span onclick="like(this)" class="like">❤️</span>
+<span>0</span>
+</p>
+</div>
+</div>
+
+<!-- Louvre Abu Dhabi -->
+<div class="card">
+<img src="louvre.jpeg.jpg">
+<div class="content">
+<h3>Louvre Abu Dhabi</h3>
+<p>
+A famous art and civilization museum.
+<span style="display:none;">
+It displays artworks from around the world and has stunning modern architecture.
+</span>
+</p>
+<button onclick="readMore(this)">Read More</button>
+<p>
+<span onclick="like(this)" class="like">❤️</span>
+<span>0</span>
+</p>
+</div>
+</div>
+
+<!-- Dubai Frame -->
+<div class="card">
+<img src="frame.jpeg.jpg">
+<div class="content">
+<h3>Dubai Frame</h3>
+<p>
+A massive architectural frame in Dubai.
+<span style="display:none;">
+It is 150 meters tall and offers views of old Dubai on one side and modern Dubai on the other. It also has a glass floor skywalk experience.
+</span>
+</p>
+<button onclick="readMore(this)">Read More</button>
+<p>
+<span onclick="like(this)" class="like">❤️</span>
+<span>0</span>
+</p>
+</div>
+</div>
+
+<!-- Ferrari World -->
+<div class="card">
+<img src="ferrririri.jpeg.jpg">
+<div class="content">
+<h3>Ferrari World</h3>
+<p>
+The world’s first Ferrari theme park.
+<span style="display:none;">
+Located on Yas Island, it features Formula Rossa, the fastest roller coaster in the world, reaching speeds up to 240 km/h.
+</span>
+</p>
+<button onclick="readMore(this)">Read More</button>
+<p>
+<span onclick="like(this)" class="like">❤️</span>
+<span>0</span>
+</p>
+</div>
+</div>
+</div>
+<script>
+function readMore(btn){
+let span=btn.previousElementSibling.querySelector("span");
+span.style.display=
+span.style.display=="inline"?"none":"inline";
+}
+function like(el){
+let count=el.nextElementSibling;
+count.innerHTML++;
+}
+function darkMode(){
+document.body.classList.toggle("dark");
+}
+document.getElementById("search").onkeyup=function(){
+let value=this.value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+cards.forEach(card=>{
+card.style.display=
+card.innerText.toLowerCase().includes(value)
+?"block":"none";
+});
+}
+</script>
+</body>
+</html>
